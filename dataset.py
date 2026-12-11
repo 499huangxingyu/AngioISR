@@ -187,21 +187,28 @@ def load_training_split(data_path, modality, image_size=512, box_weight=3.0):
 
     with data_path.open(encoding="utf-8") as file:
         split = json.load(file)
-    if "train" not in split or "test" not in split:
-        raise ValueError("The split JSON must contain 'train' and 'test' lists")
-    if not split["train"] or not split["test"]:
+    required_splits = ("train", "val", "test")
+    missing_splits = [name for name in required_splits if name not in split]
+    if missing_splits:
+        raise ValueError(f"Missing dataset splits: {missing_splits}")
+    if not split["train"] or not split["val"]:
         raise ValueError("Training and validation lists must not be empty")
 
-    train_patients = _patient_identifiers(split["train"])
-    validation_patients = _patient_identifiers(split["test"])
-    overlap = train_patients & validation_patients
-    if overlap:
-        raise ValueError(
-            f"Patient leakage detected: {len(overlap)} patient(s) occur in both splits"
-        )
+    patient_sets = {
+        name: _patient_identifiers(split[name])
+        for name in required_splits
+    }
+    for index, first in enumerate(required_splits):
+        for second in required_splits[index + 1:]:
+            overlap = patient_sets[first] & patient_sets[second]
+            if overlap:
+                raise ValueError(
+                    f"Patient leakage detected between {first} and {second}: "
+                    f"{len(overlap)} patient(s)"
+                )
 
     train_records = _parse_records(split["train"], data_path.parent)
-    validation_records = _parse_records(split["test"], data_path.parent)
+    validation_records = _parse_records(split["val"], data_path.parent)
     train_dataset = AngiographyDataset(
         train_records, modality, image_size=image_size, box_weight=box_weight
     )
