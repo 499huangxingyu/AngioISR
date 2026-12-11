@@ -106,6 +106,4 @@ python model.py --weights weights/pre_pci.pth --device cpu
 
 ## Privacy and intended use
 
-The example CSV contains no patient identifiers, clinical variables, original file names, or acquisition dates. It contains only anonymous sample identifiers, inference metadata, and binary ISR labels for evaluation. Images were rewritten with anonymous names and without source metadata. Review institutional requirements before redistributing medical images.
-
-This code is provided for research and demonstration only, not for clinical diagnosis or treatment decisions.
+The demo data are de-identified and contain no patient identifiers or source metadata.
