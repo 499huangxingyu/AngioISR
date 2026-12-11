@@ -54,19 +54,6 @@ The demo loads the two checkpoints, processes the pre-PCI and post-PCI samples i
 
 Each result contains the anonymous `sample_id`, `modality`, `frame_sampling`, `num_frames`, and predicted `isr_probability`.
 
-## Training
-
-The development JSON must contain predefined `train` and `test` lists. Here, `test` denotes not the independent temporal test set. Patient overlap between the two lists is rejected automatically. The temporal test set must not be passed to `train.py`.
-
-```json
-{
-  "train": [
-    {"id": "anonymous_id", "file": "your_path/frame.nii.gz", "box": [[10, 20], [100, 120]], "label": 0}
-  ],
-  "test": [
-    {"id": "another_id", "file": "your_path/frame.nii.gz", "box": [[10, 20], [100, 120]], "label": 1}
-  ]
-}
 ```
 
 Train the two models independently:
