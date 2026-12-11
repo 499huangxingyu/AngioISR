@@ -103,7 +103,6 @@ After downloading the weights:
 python model.py --weights weights/pre_pci.pth --device cpu
 ```
 
-This checks strict checkpoint loading and a forward pass, and prints the model configuration and parameter count.
 
 ## Privacy and intended use
 
