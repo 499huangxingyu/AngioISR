@@ -102,8 +102,3 @@ After downloading the weights:
 ```bash
 python model.py --weights weights/pre_pci.pth --device cpu
 ```
-
-
-## Privacy and intended use
-
-The demo data are de-identified and contain no patient identifiers or source metadata.
