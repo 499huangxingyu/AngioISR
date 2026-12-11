@@ -1,8 +1,6 @@
 # Coronary ISR Prediction
 
-This repository provides two deep learning models for lesion-level 1-year in-stent restenosis (ISR) prediction from diagnostic pre-PCI and final post-PCI coronary angiographic sequences. The models use angiographic frames and lesion bounding boxes only, without structured clinical input.
-
-Model weights and anonymous demo samples are hosted separately on Hugging Face, so the GitHub repository contains only source code and documentation.
+Two deep learning models predict lesion-level 1-year in-stent restenosis (ISR) from pre- and post-PCI coronary angiography using image frames and lesion bounding boxes. Model weights and anonymous demo samples are available on Hugging Face.
 
 ## Installation
 
